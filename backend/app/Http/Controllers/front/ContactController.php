@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Http\Controllers\front;
+
+use App\Http\Controllers\Controller;
+use App\Mail\ContactMail;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+
+class ContactController extends Controller
+{
+    public function index() {
+        $validator = \Validator::make(request()->all(), [
+            'name' => 'required',
+            'email'=> 'required',
+        ]);
+
+        if ($validator->fails()){
+            return response()->json([
+                'status' => false,
+                'error'=> $validator->errors()
+            ]);
+        }
+
+        $mailData = [
+            'name'=> request()->name,
+            'email'=> request()->email,
+            'phone'=> request()->phone,
+            'subject'=> request()->subject,
+            'message'=> request()->message,
+        ];
+
+        Mail::to('aminemokhtari028@gmail.com')->send(new ContactMail($mailData));
+        
+         return response()->json([
+                'status' => true,
+                'message'=> 'Thanks for Contacting Us'
+            ]);
+    
+    }
+}

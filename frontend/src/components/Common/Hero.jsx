@@ -1,0 +1,24 @@
+import React from 'react'
+
+const Hero = ({preheading, Heading, text}) => {
+  return (
+    <section className="About-section-1">
+    <div className="hero d-flex align-items-center">
+      <div className="container">
+        <div className="text-left">
+          <span>{preheading}</span>
+          <h1>
+           {Heading}
+          </h1>
+          <p>
+            {text}
+          </p>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+  )
+}
+
+export default Hero
